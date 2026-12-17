@@ -68,7 +68,7 @@ app.get('/api/providers', requireAuth, (_req, res) => {
   });
 });
 app.get('/api/memories/:id', requireAuth, async (req, res, next) => {
-  if (!/^\\d+$/.test(req.params.id)) { res.status(400).json({ error: 'Invalid memory ID.' }); return; }
+  if (!/^\d+$/.test(req.params.id)) { res.status(400).json({ error: 'Invalid memory ID.' }); return; }
   try {
     const memory = await getMemory(req.params.id);
     if (!memory) { res.status(404).json({ error: 'Memory not found.' }); return; }
@@ -93,7 +93,7 @@ app.post('/api/memories', requireAuth, requireCsrf, async (req, res, next) => {
   catch (error) { next(error); }
 });
 app.patch('/api/memories/:id', requireAuth, requireCsrf, async (req, res, next) => {
-  if (!/^\\d+$/.test(req.params.id)) { res.status(400).json({ error: 'Invalid memory ID.' }); return; }
+  if (!/^\d+$/.test(req.params.id)) { res.status(400).json({ error: 'Invalid memory ID.' }); return; }
   const parsed = memoryPatch.safeParse(req.body);
   if (!parsed.success) { res.status(400).json({ error: 'Invalid memory update.', details: parsed.error.flatten() }); return; }
   try {
@@ -103,7 +103,7 @@ app.patch('/api/memories/:id', requireAuth, requireCsrf, async (req, res, next) 
   } catch (error) { next(error); }
 });
 app.delete('/api/memories/:id', requireAuth, requireCsrf, async (req, res, next) => {
-  if (!/^\\d+$/.test(req.params.id)) { res.status(400).json({ error: 'Invalid memory ID.' }); return; }
+  if (!/^\d+$/.test(req.params.id)) { res.status(400).json({ error: 'Invalid memory ID.' }); return; }
   try {
     if (!await deleteMemory(req.params.id)) { res.status(404).json({ error: 'Memory not found.' }); return; }
     res.status(204).end();
