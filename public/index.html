@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>SpareMind — Shared AI Memory</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="SpareMind home"><span class="brand-mark">S</span><span>SpareMind</span><small>0.2.1</small></a>
+      <span id="connection" class="status">Connecting…</span>
+    </header>
+    <section class="hero">
+      <p class="eyebrow">ONE MEMORY LAYER · MULTIPLE AI TOOLS</p>
+      <h1>Your context.<br><span>Under your control.</span></h1>
+      <p class="sub">Store, search, edit and delete the memories your AI workspace can share.</p>
+    </section>
+    <section id="login-panel" class="panel auth-panel">
+      <h2>Sign in</h2><p class="muted">Single-admin access for this early release.</p>
+      <form id="login-form">
+        <label for="password">Admin password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required minlength="16">
+        <button type="submit">Unlock workspace</button>
+      </form>
+      <p id="login-error" class="error" role="status"></p>
+    </section>
+    <section id="workspace" hidden>
+      <div class="toolbar"><div><h2>Memory vault</h2><p class="muted">Relevant shared and agent-specific memories.</p></div><button id="logout" class="button-quiet" type="button">Sign out</button></div>
+      <section class="panel">
+        <form id="memory-form">
+          <input id="memory-id" type="hidden">
+          <div class="form-grid">
+            <div><label for="title">Title</label><input id="title" maxlength="160" required></div>
+            <div><label for="scope">Scope</label><select id="scope"><option value="shared">Shared</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="gemini">Gemini</option><option value="meta">Meta (future only)</option></select></div>
+          </div>
+          <label for="content">Memory</label><textarea id="content" rows="4" maxlength="20000" required></textarea>
+          <label for="tags">Tags <span class="muted">(comma-separated)</span></label><input id="tags" placeholder="project, preference, decision">
+          <div class="actions"><button type="submit" id="save-memory">Save memory</button><button type="button" id="cancel-edit" class="button-quiet" hidden>Cancel edit</button></div>
+          <p id="form-message" class="muted" role="status"></p>
+        </form>
+      </section>
+      <section class="search-row"><input id="search" type="search" placeholder="Search by topic, phrase or tag…" aria-label="Search memories">
+        <select id="agent" aria-label="Memory audience"><option value="shared">Shared view</option><option value="openai">OpenAI</option><option value="anthropic">Claude</option><option value="gemini">Gemini</option><option value="meta">Meta (future)</option></select>
+      </section>
+      <div id="memory-list" class="memory-list" aria-live="polite"></div>
+      <p id="provider-note" class="muted small"></p>
+    </section>
+    <footer>SpareMind · No provider API keys are sent to the browser.</footer>
+  </main>
+</body>
+</html>
